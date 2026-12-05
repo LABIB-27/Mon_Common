@@ -1,0 +1,26 @@
+/* Mon Common theme: blue eclipse. Palette: #0F0E47 #272757 #505081 #8686AC */
+:root{--night:#0F0E47;--midnight:#272757;--dusk:#505081;--haze:#8686AC;--haze-soft:#e4e4ef;background:#f6f6fb}
+body{background:#f6f6fb}
+/* Filled elements: midnight with white text */
+.primary,.primary:hover,.check-panel .primary,.check-panel .primary:hover,
+.day-tab[aria-pressed=true],.role-switch button[aria-pressed=true],.merge-tab.current,.mark{background:var(--midnight);color:#fff;border-color:var(--midnight)}
+.primary:hover,.check-panel .primary:hover{background:var(--night)}
+.merge-tab.current{box-shadow:0 4px 12px #27275733}
+.merge-tab:hover:not(.current){background:#ececf6}
+/* Hero banner */
+.merge-hero{background:linear-gradient(108deg,#0F0E47,#272757 55%,#505081);color:#fff;box-shadow:0 12px 32px #0F0E4740}
+.merge-hero h1{color:#fff}.merge-hero p,.merge-hero .hero-date{color:#dcdcee}
+.merge-orbit,.merge-orbit i{border-color:#8686AC66}
+.hero-primary{background:#e9e9f4;color:var(--night)}
+.hero-secondary{background:#ffffff1a;color:#fff;border-color:#8686AC8c}
+/* Light accents */
+.care-notice{background:var(--haze-soft);color:var(--midnight)}
+.secondary{background:#dcdcec;color:var(--midnight)}
+.signal:nth-child(1){background:#e9e9f4}.signal:nth-child(2){background:#dcdcec}
+.merge-main .panel,.merge-main .card,.merge-side .panel,.book-section,.book-grid .card,.book-grid .panel{background:#fff}
+a,.text-action{color:var(--dusk)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline-color:var(--haze)}
+
+/* Variables used by community.css */
+:root{--c-accent:#272757;--c-ink:#0F0E47;--c-line:#8686AC;--c-soft:#e4e4ef;--c-tint:#f3f3f9;--c-chip:#ececf6;--c-field:#fafafd}
+#notice{background:var(--night)}

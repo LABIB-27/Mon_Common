@@ -1,0 +1,33 @@
+# Mon Common functional coverage
+
+Reviewed against the nine-module revised requirements. The class diagram and course-assignment details describe the proposal. The product deliverable here is the interactive frontend. This audit distinguishes device-local behavior from services that need deployment or clinical verification.
+
+| PDF module | Available in the current prototype | Outstanding for the specified service |
+|---|---|---|
+| 1. User management | Register a local patient or clinician, sign in/out, change password, edit name/photo, choose language, export records and delete the local account. Patient, clinician and sample administrator views have different routes. Local accounts use salted password verifiers. The sample profile offers role previews. | Google Sign-In, Firebase Authentication, owner-provisioned production administrators, server-side access enforcement and secure cross-device storage. Bangla, English and mixed navigation are available; secondary copy and portions of generated reports still need complete Bangla localization. |
+| 2. Mental health tracking | Daily numeric mood with visual feedback, tags and notes; physical comfort, energy, anxiety, appetite and symptoms; medication schedules with dated taken/skipped history; overnight sleep duration and quality; dated private journal entries with create/edit/delete. | Production synchronization and storage. |
+| 3. Reports and analytics | Weekly, monthly and yearly mood charts with optional sleep, PHQ-9 or GAD-7 overlay. Select dates and fields, preview the report, and open the browser print dialog to save a PDF. Reports can include mood, sleep, physical symptoms, screening scores and pattern insights. | The clinician pre-session view prints a compact summary, with full approved entries available on screen. A detailed patient report can span several pages. Browser print settings determine the final PDF layout. |
+| 4. Standardized screening | Seven- and nine-item bilingual walkthroughs, individual answers, 0–3 scoring, severity ranges, history, repeat interval, in-app due dates and calendar reminder export. A positive PHQ-9 item 9 opens crisis support before results. | Wording is illustrative. Validated instrument text, translation/version verification and clinical review are required before offering standardized assessments. Calendar and in-app reminders work locally; Firebase Cloud Messaging is not connected. |
+| 5. AI insights and early warning | A local regression tree compares mood against sleep, energy and context after at least 14 check-ins. Users can rate patterns, view an explicitly fictional example, and review a two-week trend signal. The synthetic trend model uses available sleep and screening changes alongside mood. Highest signals open crisis support. | No clinical accuracy claim. The model has synthetic held-out evaluation only. Public-data training, dataset/license review and the proposed hosted Python service remain outstanding. |
+| 6. Clinician sharing | Link by local clinician email or the demo code, choose scopes, preview dated summaries, approve/revoke and inspect access history. Clinicians can filter and sort linked patients and see approved measurements, insights, flags and optional community posts and explicitly selected journal entries. The viewer logs opened reports and print requests. A revoked open summary closes across local tabs. | Access applies to an approved snapshot. Updated content needs another approval. Real invitations, cross-device clinician access and server-enforced audit integrity require backend services. Print requests can be logged; file creation or cancellation in the OS print dialog cannot be observed. |
+| 7. Safety | Crisis support, Bangladesh emergency calling, emotional-support helpline, saved safety plan, optional trusted contact and a user-initiated SMS draft. Item 9 and the highest trend signal open the support flow. | Ongoing verification of contact details and clinical review of all safety messaging require service ownership. Support calls and SMS delivery depend on the device. |
+| 8. Community | Local peer feed, reviewed posts/comments, editing/deleting own posts, reporting/hiding, topic and support-type filtering, hidden topics, ranked suggestions with dismiss/off controls, mutual local buddy requests and four activity types with join/leave controls and participant rosters. | Custom posts stay private pending moderation. Shared reviewed messages and buddy connections operate between profiles in one browser. A staffed moderation queue, live workshops and a networked community require backend operations. |
+| 9. Help and administration | Search FAQs, ask app-support questions, receive instant FAQ matches, escalate unresolved questions, submit dated feedback, and manage replies and FAQs in the demo admin panel. No health-record routes in the admin interface. | Support and feedback are local. Production staff routing, notifications and owner-only admin provisioning require a backend. |
+
+## Interaction references
+
+- Dated medication logging, taken/skipped states and historical review draw on [Apple Health’s medication guide](https://support.apple.com/en-ie/guide/iphone/iph811670c81/ios).
+- Explicit sharing approval and revocation draw on [MyChart’s sharing documentation](https://www.mychart.org/l/en-gb/help/share-health-data-app/).
+- Read-only access for a support relationship draws on [Medisafe’s Medfriend documentation](https://help-center.medisafe.com/en/articles/8395236-all-about-medfriends). Mon Common uses the patient's approved fields and never sends automatic messages to a trusted contact.
+
+## Verification
+
+Browser checks used fictional accounts and temporary browser storage.
+
+- Created separate local patient and clinician accounts, signed out and back in, shared a dated snapshot, and confirmed revocation closed the clinician’s open report.
+- Generated a one-page A4 pre-session PDF for the test patient and checked its extracted contents.
+- Recorded and changed a medication dose outcome, checked the access log, exported JSON and calendar reminders, and confirmed account deletion.
+- Published a reviewed community message, accepted and ended a mutual buddy connection, and joined and left an activity with the participant list updating.
+- Escalated an FAQ suggestion to the administrator, recorded a response, and changed the screening repeat interval.
+- Verified the PHQ-9 item 9 support screen appears before the score, the score can then be saved, and a trusted-contact message remains a user-initiated draft.
+- Confirmed mobile menu navigation at a 375-pixel viewport with no horizontal page overflow.
